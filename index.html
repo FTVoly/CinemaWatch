@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">Service de Recherche Automobile de Prestige</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBFBF9',
+                        beige: '#F5F5DC',
+                        dark: '#1A1A1A',
+                        whatsapp: '#25D366'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for animations and refined details */
+        body {
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-scale {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .group:hover .hover-scale {
+            transform: scale(1.05);
+        }
+
+        /* Subtle pulse for WhatsApp button */
+        @keyframes subtlePulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .wa-pulse {
+            animation: subtlePulse 2s infinite;
+        }
+
+        /* Language dropdown */
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            min-width: 120px;
+            z-index: 50;
+        }
+
+        .lang-menu:hover .lang-dropdown {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 py-6 px-8 lg:px-20 flex justify-between items-center transition-all duration-300 border-b border-gray-100">
+        <div class="font-serif text-2xl font-semibold tracking-wider uppercase">
+            Signature <span class="text-gray-400 font-light">Motors</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium items-center">
+            <a href="#collection" class="hover:text-gray-500 transition-colors" data-i18n="nav_collection">Collection</a>
+            <a href="#service" class="hover:text-gray-500 transition-colors" data-i18n="nav_service">Sur-Mesure</a>
+        </div>
+
+        <div class="flex items-center space-x-4 md:space-x-6">
+            <!-- Language Switcher -->
+            <div class="relative lang-menu cursor-pointer">
+                <span class="hover:text-gray-500 transition-colors flex items-center gap-1 text-sm uppercase tracking-widest font-medium">
+                    <i class="fas fa-globe"></i> <span id="current-lang">FR</span>
+                </span>
+                <div class="lang-dropdown py-2 text-dark text-sm">
+                    <div class="px-4 py-2 hover:bg-gray-100 transition-colors" onclick="setLang('fr')">Français (FR)</div>
+                    <div class="px-4 py-2 hover:bg-gray-100 transition-colors" onclick="setLang('en')">English (EN)</div>
+                    <div class="px-4 py-2 hover:bg-gray-100 transition-colors" onclick="setLang('de')">Deutsch (DE)</div>
+                    <div class="px-4 py-2 hover:bg-gray-100 transition-colors" onclick="setLang('it')">Italiano (IT)</div>
+                </div>
+            </div>
+
+            <a href="#" id="nav-wa-link" target="_blank" class="text-sm uppercase tracking-widest font-medium border-b border-dark pb-1 hover:text-gray-500 hover:border-gray-500 transition-all" data-i18n="nav_contact">
+                Contactez-nous
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center px-8 lg:px-20 pt-24 bg-white">
+        <div class="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 z-10 fade-in-section">
+                <h1 class="font-serif text-5xl md:text-7xl leading-tight mb-6">
+                    <span data-i18n="hero_title">L'Excellence</span><br>
+                    <span class="italic text-gray-500" data-i18n="hero_subtitle">sans compromis.</span>
+                </h1>
+                <p class="font-sans text-lg md:text-xl text-gray-600 mb-10 leading-relaxed font-light max-w-lg" data-i18n="hero_desc">
+                    Votre courtier privé en automobiles de prestige. Nous dénichons l'introuvable pour satisfaire vos exigences les plus élevées.
+                </p>
+                <a href="#" id="hero-wa-link" target="_blank" class="inline-flex items-center gap-3 bg-dark text-white px-8 py-4 text-sm uppercase tracking-widest hover:bg-gray-800 transition-colors duration-300">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span data-i18n="hero_cta">Démarrer une recherche</span>
+                </a>
+            </div>
+            <div class="md:w-1/2 w-full fade-in-section" style="transition-delay: 0.2s;">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-cream z-0 translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1503376712341-ea1d7b3287bb?auto=format&fit=crop&q=80&w=1000" alt="Porsche Detail" class="relative z-10 w-full h-[600px] object-cover shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section id="collection" class="py-32 px-8 lg:px-20 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 fade-in-section">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4" data-i18n="coll_title">Notre Sélection</h2>
+                <div class="w-12 h-[1px] bg-dark mx-auto"></div>
+                <p class="mt-6 text-gray-500 font-light tracking-wide" data-i18n="coll_desc">Quelques véhicules d'exception actuellement disponibles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Card 1 -->
+                <div class="group cursor-pointer fade-in-section" style="transition-delay: 0.1s;">
+                    <div class="overflow-hidden mb-6 relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&q=80&w=800" alt="Ferrari" class="w-full h-[400px] object-cover hover-scale">
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2">Ferrari F8 Tributo</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4 uppercase tracking-widest">V8 Bi-Turbo • 2022 • 5,400 km</p>
+                    <a href="#" id="car1-wa-link" target="_blank" class="text-sm font-medium border-b border-gray-300 pb-1 hover:border-dark transition-colors inline-flex items-center gap-2">
+                        <span data-i18n="card_cta">S'informer via WhatsApp</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group cursor-pointer fade-in-section" style="transition-delay: 0.2s;">
+                    <div class="overflow-hidden mb-6 relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=800" alt="Mercedes AMG" class="w-full h-[400px] object-cover hover-scale">
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2">Mercedes-AMG GT Black Series</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4 uppercase tracking-widest">V8 Biturbo • 2021 • 1,200 km</p>
+                    <a href="#" id="car2-wa-link" target="_blank" class="text-sm font-medium border-b border-gray-300 pb-1 hover:border-dark transition-colors inline-flex items-center gap-2">
+                        <span data-i18n="card_cta">S'informer via WhatsApp</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group cursor-pointer fade-in-section" style="transition-delay: 0.3s;">
+                    <div class="overflow-hidden mb-6 relative bg-white">
+                        <img src="https://images.unsplash.com/photo-1503376712341-ea1d7b3287bb?auto=format&fit=crop&q=80&w=800" alt="Porsche 911" class="w-full h-[400px] object-cover hover-scale">
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2">Porsche 911 GT3 RS</h3>
+                    <p class="text-sm text-gray-500 font-light mb-4 uppercase tracking-widest">Flat-6 Atmos • 2023 • 800 km</p>
+                    <a href="#" id="car3-wa-link" target="_blank" class="text-sm font-medium border-b border-gray-300 pb-1 hover:border-dark transition-colors inline-flex items-center gap-2">
+                        <span data-i18n="card_cta">S'informer via WhatsApp</span> <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Search Service Section -->
+    <section id="service" class="py-32 px-8 lg:px-20 bg-white">
+        <div class="max-w-4xl mx-auto text-center fade-in-section">
+            <h2 class="font-serif text-4xl md:text-5xl mb-8" data-i18n="serv_title">Service de Recherche Personnalisée</h2>
+            <div class="w-12 h-[1px] bg-dark mx-auto mb-10"></div>
+            <p class="font-sans text-lg text-gray-600 mb-8 leading-relaxed font-light" data-i18n="serv_desc1">
+                Vous avez une exigence précise ? Une configuration rare, un modèle exclusif ou une édition limitée en tête ? En tant qu'intermédiaire privilégié, nous mettons notre réseau international à votre disposition.
+            </p>
+            <p class="font-sans text-lg text-gray-600 mb-12 leading-relaxed font-light" data-i18n="serv_desc2">
+                Exprimez votre besoin. Nous trouvons l'introuvable, gérons les vérifications, l'importation et la livraison, pour vous offrir une expérience d'acquisition sereine et confidentielle.
+            </p>
+            <a href="#" id="serv-wa-link" target="_blank" class="inline-flex items-center gap-3 bg-dark text-white px-10 py-5 text-sm uppercase tracking-widest hover:bg-gray-800 transition-colors duration-300">
+                <i class="fab fa-whatsapp text-xl"></i>
+                <span data-i18n="serv_cta">Discutons de votre projet</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 px-8 text-center">
+        <div class="font-serif text-xl tracking-widest uppercase mb-4">
+            Signature <span class="text-gray-400">Motors</span>
+        </div>
+        <p class="text-gray-500 text-sm font-light"><span data-i18n="footer">© 2024 Signature Motors. L'art de l'automobile de prestige.</span></p>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a href="#" id="sticky-wa-link" target="_blank"
+       class="fixed bottom-8 right-8 bg-whatsapp text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl z-50 hover:scale-110 transition-transform duration-300 wa-pulse"
+       aria-label="Contactez-nous sur WhatsApp" data-i18n-aria="wa_aria">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Interactivity & i18n Scripts -->
+    <script>
+        const translations = {
+            fr: {
+                title: "Service de Recherche Automobile de Prestige",
+                nav_collection: "Collection",
+                nav_service: "Sur-Mesure",
+                nav_contact: "Contactez-nous",
+                hero_title: "L'Excellence",
+                hero_subtitle: "sans compromis.",
+                hero_desc: "Votre courtier privé en automobiles de prestige. Nous dénichons l'introuvable pour satisfaire vos exigences les plus élevées.",
+                hero_cta: "Démarrer une recherche",
+                coll_title: "Notre Sélection",
+                coll_desc: "Quelques véhicules d'exception actuellement disponibles.",
+                card_cta: "S'informer via WhatsApp",
+                serv_title: "Service de Recherche Personnalisée",
+                serv_desc1: "Vous avez une exigence précise ? Une configuration rare, un modèle exclusif ou une édition limitée en tête ? En tant qu'intermédiaire privilégié, nous mettons notre réseau international à votre disposition.",
+                serv_desc2: "Exprimez votre besoin. Nous trouvons l'introuvable, gérons les vérifications, l'importation et la livraison, pour vous offrir une expérience d'acquisition sereine et confidentielle.",
+                serv_cta: "Discutons de votre projet",
+                footer: "© 2024 Signature Motors. L'art de l'automobile de prestige.",
+                wa_contact: "Bonjour, je souhaite des informations sur vos services de recherche.",
+                wa_hero: "Bonjour, je souhaite vous confier une recherche automobile.",
+                wa_car1: "Bonjour, je suis intéressé(e) par la Ferrari F8 Tributo.",
+                wa_car2: "Bonjour, je suis intéressé(e) par la Mercedes-AMG GT.",
+                wa_car3: "Bonjour, je suis intéressé(e) par la Porsche 911 GT3 RS.",
+                wa_serv: "Bonjour, j'ai une demande de recherche spécifique à vous formuler.",
+                wa_sticky: "Bonjour, je souhaite vous contacter.",
+                wa_aria: "Contactez-nous sur WhatsApp"
+            },
+            en: {
+                title: "Prestige Car Sourcing Service",
+                nav_collection: "Collection",
+                nav_service: "Bespoke",
+                nav_contact: "Contact Us",
+                hero_title: "Excellence",
+                hero_subtitle: "without compromise.",
+                hero_desc: "Your private broker for luxury automobiles. We find the unfindable to meet your highest standards.",
+                hero_cta: "Start a search",
+                coll_title: "Our Selection",
+                coll_desc: "A few exceptional vehicles currently available.",
+                card_cta: "Inquire via WhatsApp",
+                serv_title: "Bespoke Sourcing Service",
+                serv_desc1: "Do you have a specific requirement? A rare configuration, an exclusive model, or a limited edition in mind? As your privileged intermediary, we put our international network at your disposal.",
+                serv_desc2: "Express your need. We find the unfindable, manage verifications, import, and delivery, to offer you a serene and confidential acquisition experience.",
+                serv_cta: "Discuss your project",
+                footer: "© 2024 Signature Motors. The art of prestige automobiles.",
+                wa_contact: "Hello, I would like information about your sourcing services.",
+                wa_hero: "Hello, I would like to entrust you with a car search.",
+                wa_car1: "Hello, I am interested in the Ferrari F8 Tributo.",
+                wa_car2: "Hello, I am interested in the Mercedes-AMG GT.",
+                wa_car3: "Hello, I am interested in the Porsche 911 GT3 RS.",
+                wa_serv: "Hello, I have a specific search request for you.",
+                wa_sticky: "Hello, I would like to contact you.",
+                wa_aria: "Contact us on WhatsApp"
+            },
+            de: {
+                title: "Prestige Auto-Suchservice",
+                nav_collection: "Kollektion",
+                nav_service: "Maßgeschneidert",
+                nav_contact: "Kontaktiere uns",
+                hero_title: "Exzellenz",
+                hero_subtitle: "ohne Kompromisse.",
+                hero_desc: "Ihr privater Makler für Luxusautomobile. Wir finden das Unauffindbare, um Ihren höchsten Ansprüchen gerecht zu werden.",
+                hero_cta: "Eine Suche starten",
+                coll_title: "Unsere Auswahl",
+                coll_desc: "Einige außergewöhnliche Fahrzeuge, die derzeit verfügbar sind.",
+                card_cta: "Anfrage über WhatsApp",
+                serv_title: "Maßgeschneiderter Suchservice",
+                serv_desc1: "Haben Sie eine bestimmte Anforderung? Eine seltene Konfiguration, ein exklusives Modell oder eine limitierte Edition im Sinn? Als Ihr privilegierter Vermittler stellen wir Ihnen unser internationales Netzwerk zur Verfügung.",
+                serv_desc2: "Äußern Sie Ihren Bedarf. Wir finden das Unauffindbare, verwalten Überprüfungen, Import und Lieferung, um Ihnen ein ruhiges und vertrauliches Kauferlebnis zu bieten.",
+                serv_cta: "Besprechen Sie Ihr Projekt",
+                footer: "© 2024 Signature Motors. Die Kunst der Prestige-Automobile.",
+                wa_contact: "Hallo, ich hätte gerne Informationen über Ihre Suchdienste.",
+                wa_hero: "Hallo, ich möchte Sie mit einer Autosuche beauftragen.",
+                wa_car1: "Hallo, ich interessiere mich für den Ferrari F8 Tributo.",
+                wa_car2: "Hallo, ich interessiere mich für den Mercedes-AMG GT.",
+                wa_car3: "Hallo, ich interessiere mich für den Porsche 911 GT3 RS.",
+                wa_serv: "Hallo, ich habe eine spezifische Suchanfrage an Sie.",
+                wa_sticky: "Hallo, ich möchte Sie kontaktieren.",
+                wa_aria: "Kontaktieren Sie uns über WhatsApp"
+            },
+            it: {
+                title: "Servizio di Ricerca Auto di Prestigio",
+                nav_collection: "Collezione",
+                nav_service: "Su Misura",
+                nav_contact: "Contattaci",
+                hero_title: "Eccellenza",
+                hero_subtitle: "senza compromessi.",
+                hero_desc: "Il tuo broker privato di automobili di lusso. Troviamo l'introvabile per soddisfare le tue esigenze più elevate.",
+                hero_cta: "Avvia una ricerca",
+                coll_title: "La Nostra Selezione",
+                coll_desc: "Alcuni veicoli eccezionali attualmente disponibili.",
+                card_cta: "Richiedi su WhatsApp",
+                serv_title: "Servizio di Ricerca Personalizzato",
+                serv_desc1: "Hai un'esigenza specifica? Una configurazione rara, un modello esclusivo o un'edizione limitata in mente? Come tuo intermediario privilegiato, mettiamo la nostra rete internazionale a tua disposizione.",
+                serv_desc2: "Esprimi il tuo bisogno. Troviamo l'introvabile, gestiamo verifiche, importazione e consegna, per offrirti un'esperienza di acquisto serena e confidenziale.",
+                serv_cta: "Discuti il tuo progetto",
+                footer: "© 2024 Signature Motors. L'arte delle automobili di prestigio.",
+                wa_contact: "Salve, vorrei informazioni sui vostri servizi di ricerca.",
+                wa_hero: "Salve, vorrei affidarvi la ricerca di un'auto.",
+                wa_car1: "Salve, sono interessato alla Ferrari F8 Tributo.",
+                wa_car2: "Salve, sono interessato alla Mercedes-AMG GT.",
+                wa_car3: "Salve, sono interessato alla Porsche 911 GT3 RS.",
+                wa_serv: "Salve, ho una richiesta di ricerca specifica da formularvi.",
+                wa_sticky: "Salve, vorrei contattarvi.",
+                wa_aria: "Contattaci su WhatsApp"
+            }
+        };
+
+        function updateWhatsAppLinks(langData) {
+            const baseUrl = "https://wa.me/33600000000?text=";
+            document.getElementById('nav-wa-link').href = baseUrl + encodeURIComponent(langData.wa_contact);
+            document.getElementById('hero-wa-link').href = baseUrl + encodeURIComponent(langData.wa_hero);
+            document.getElementById('car1-wa-link').href = baseUrl + encodeURIComponent(langData.wa_car1);
+            document.getElementById('car2-wa-link').href = baseUrl + encodeURIComponent(langData.wa_car2);
+            document.getElementById('car3-wa-link').href = baseUrl + encodeURIComponent(langData.wa_car3);
+            document.getElementById('serv-wa-link').href = baseUrl + encodeURIComponent(langData.wa_serv);
+            document.getElementById('sticky-wa-link').href = baseUrl + encodeURIComponent(langData.wa_sticky);
+        }
+
+        function setLang(lang) {
+            const langData = translations[lang];
+            if (!langData) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    if (el.tagName.toLowerCase() === 'title') {
+                        document.title = langData[key];
+                    } else {
+                        el.textContent = langData[key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (langData[key]) {
+                    el.setAttribute('aria-label', langData[key]);
+                }
+            });
+
+            document.documentElement.lang = lang;
+            document.getElementById('current-lang').textContent = lang.toUpperCase();
+
+            updateWhatsAppLinks(langData);
+        }
+
+        // Initialize with French
+        setLang('fr');
+
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
